@@ -1,0 +1,122 @@
+<div class="employee-form-container">
+  <div class="form-header">
+    <h2 class="form-title">
+      <span class="form-icon">{{ isEditMode ? '✏️' : '➕' }}</span>
+      {{ isEditMode ? 'Edit' : 'Add' }} Employee
+    </h2>
+    <p class="form-subtitle">
+      {{ isEditMode ? 'Update employee information' : 'Enter new employee details' }}
+    </p>
+  </div>
+
+  <form [formGroup]="employeeForm" (ngSubmit)="onSubmit()" class="employee-form">
+    <div class="form-row">
+      <div class="form-group">
+        <label for="name" class="form-label">
+          <span class="label-icon">👤</span>
+          Full Name *
+        </label>
+        <input 
+          id="name"
+          type="text" 
+          formControlName="name" 
+          class="form-input"
+          placeholder="Enter full name"
+          [class.error]="nameControl?.invalid && nameControl?.touched"
+        />
+        <div class="error-message" *ngIf="nameControl?.invalid && nameControl?.touched">
+          <span *ngIf="nameControl?.errors?.['required']">Name is required</span>
+          <span *ngIf="nameControl?.errors?.['minlength']">Name must be at least 2 characters</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="department" class="form-label">
+          <span class="label-icon">🏢</span>
+          Department *
+        </label>
+        <input 
+          id="department"
+          type="text" 
+          formControlName="department" 
+          class="form-input"
+          placeholder="Enter department"
+          [class.error]="departmentControl?.invalid && departmentControl?.touched"
+        />
+        <div class="error-message" *ngIf="departmentControl?.invalid && departmentControl?.touched">
+          <span *ngIf="departmentControl?.errors?.['required']">Department is required</span>
+          <span *ngIf="departmentControl?.errors?.['minlength']">Department must be at least 2 characters</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label for="email" class="form-label">
+          <span class="label-icon">📧</span>
+          Email Address *
+        </label>
+        <input 
+          id="email"
+          type="email" 
+          formControlName="email" 
+          class="form-input"
+          placeholder="Enter email address"
+          [class.error]="emailControl?.invalid && emailControl?.touched"
+        />
+        <div class="error-message" *ngIf="emailControl?.invalid && emailControl?.touched">
+          <span *ngIf="emailControl?.errors?.['required']">Email is required</span>
+          <span *ngIf="emailControl?.errors?.['email']">Please enter a valid email address</span>
+        </div>
+      </div>
+
+      <div class="form-group">
+        <label for="city" class="form-label">
+          <span class="label-icon">🏙️</span>
+          City *
+        </label>
+        <input 
+          id="city"
+          type="text" 
+          formControlName="city" 
+          class="form-input"
+          placeholder="Enter city"
+          [class.error]="cityControl?.invalid && cityControl?.touched"
+        />
+        <div class="error-message" *ngIf="cityControl?.invalid && cityControl?.touched">
+          <span *ngIf="cityControl?.errors?.['required']">City is required</span>
+          <span *ngIf="cityControl?.errors?.['minlength']">City must be at least 2 characters</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button 
+        type="button" 
+        class="btn btn-secondary" 
+        (click)="goBack()"
+        [disabled]="isLoading">
+        <span class="btn-icon">⬅️</span>
+        Cancel
+      </button>
+      
+      <button 
+        type="submit" 
+        class="btn btn-primary" 
+        [disabled]="employeeForm.invalid || isLoading">
+        <span class="btn-icon" *ngIf="!isLoading">{{ isEditMode ? '💾' : '➕' }}</span>
+        <span class="btn-icon loading" *ngIf="isLoading">⏳</span>
+        {{ isLoading ? 'Saving...' : (isEditMode ? 'Update' : 'Save') }}
+      </button>
+    </div>
+  </form>
+
+  <!-- Debug Info (only in development) -->
+  <div class="debug-info" *ngIf="showDebugInfo">
+    <h4>Debug Information</h4>
+    <pre>{{ employeeForm.value | json }}</pre>
+    <pre>Form Valid: {{ employeeForm.valid }}</pre>
+    <pre>Form Dirty: {{ employeeForm.dirty }}</pre>
+  </div>
+</div>
+

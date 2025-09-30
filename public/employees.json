@@ -1,0 +1,6 @@
+[
+  { "id": 1, "name": "John Doe", "department": "Engineering", "email": "john.doe@company.com", "city": "New York" },
+  { "id": 2, "name": "Jane Smith", "department": "Marketing", "email": "jane.smith@company.com", "city": "Los Angeles" },
+  { "id": 3, "name": "Bob Johnson", "department": "Sales", "email": "bob.johnson@company.com", "city": "Chicago" }
+]
+

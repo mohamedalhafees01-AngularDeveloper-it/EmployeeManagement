@@ -1,0 +1,229 @@
+<!-- Debug Panel Component -->
+<div class="debug-panel" [class.visible]="isVisible" [class.minimized]="isMinimized">
+  
+  <!-- Panel Header -->
+  <div class="debug-panel-header">
+    <div class="debug-panel-title">
+      <span class="debug-icon">🐛</span>
+      <span class="title-text">Debug Panel</span>
+      <span class="status-indicator" [class.active]="isVisible">●</span>
+    </div>
+    
+    <div class="debug-panel-controls">
+      <button class="control-btn minimize-btn" (click)="minimizePanel()" title="Minimize">
+        {{ isMinimized ? '⬆' : '⬇' }}
+      </button>
+      <button class="control-btn close-btn" (click)="togglePanel()" title="Close">
+        ✕
+      </button>
+    </div>
+  </div>
+
+  <!-- Panel Content -->
+  <div class="debug-panel-content" *ngIf="!isMinimized">
+    
+    <!-- Control Bar -->
+    <div class="debug-control-bar">
+      <div class="control-group">
+        <label>Auto-refresh:</label>
+        <input type="checkbox" [(ngModel)]="autoRefresh" (change)="toggleAutoRefresh()">
+      </div>
+      
+      <div class="control-group">
+        <label>Interval (ms):</label>
+        <select #intervalSelect [value]="refreshInterval" (change)="setRefreshInterval(+intervalSelect.value)">
+          <option value="1000">1s</option>
+          <option value="2000">2s</option>
+          <option value="5000">5s</option>
+          <option value="10000">10s</option>
+        </select>
+      </div>
+      
+      <div class="control-group">
+        <button class="action-btn refresh-btn" (click)="refreshData()">🔄 Refresh</button>
+        <button class="action-btn export-btn" (click)="exportDebugData()">📥 Export</button>
+      </div>
+    </div>
+
+    <!-- Tab Navigation -->
+    <div class="debug-tabs">
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'logs'"
+        (click)="setActiveTab('logs')">
+        Logs ({{ logs.length }})
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'stats'"
+        (click)="setActiveTab('stats')">
+        Statistics
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'performance'"
+        (click)="setActiveTab('performance')">
+        Performance ({{ performanceMeasures.length }})
+      </button>
+      <button 
+        class="tab-btn" 
+        [class.active]="activeTab === 'routes'"
+        (click)="setActiveTab('routes')">
+        Routes ({{ routeChanges.length }})
+      </button>
+    </div>
+
+    <!-- Tab Content -->
+    <div class="tab-content">
+      
+      <!-- Logs Tab -->
+      <div class="tab-pane" *ngIf="activeTab === 'logs'">
+        <div class="log-filters">
+          <div class="filter-group">
+            <label>Level:</label>
+            <select [(ngModel)]="selectedLogLevel">
+              <option value="all">All ({{ logs.length }})</option>
+              <option value="error">Error ({{ getLogLevelCount('error') }})</option>
+              <option value="warn">Warning ({{ getLogLevelCount('warn') }})</option>
+              <option value="info">Info ({{ getLogLevelCount('info') }})</option>
+              <option value="debug">Debug ({{ getLogLevelCount('debug') }})</option>
+              <option value="log">Log ({{ getLogLevelCount('log') }})</option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label>Component:</label>
+            <select [(ngModel)]="selectedComponent">
+              <option value="all">All Components</option>
+              <option *ngFor="let comp of getAvailableComponents()" [value]="comp">
+                {{ comp }}
+              </option>
+            </select>
+          </div>
+          
+          <div class="filter-group">
+            <label>Search:</label>
+            <input type="text" [(ngModel)]="searchTerm" placeholder="Search logs...">
+          </div>
+          
+          <div class="filter-group">
+            <label>Max Logs:</label>
+            <select [(ngModel)]="maxLogsToShow">
+              <option value="50">50</option>
+              <option value="100">100</option>
+              <option value="200">200</option>
+              <option value="500">500</option>
+            </select>
+          </div>
+          
+          <button class="action-btn clear-btn" (click)="clearLogs()">🗑️ Clear</button>
+        </div>
+        
+        <div class="log-list">
+          <div 
+            *ngFor="let log of getFilteredLogs(); trackBy: trackByLog"
+            class="log-entry"
+            [class]="getLogLevelClass(log.level)">
+            <div class="log-header">
+              <span class="log-timestamp">{{ formatTimestamp(log.timestamp) }}</span>
+              <span class="log-level">{{ log.level.toUpperCase() }}</span>
+              <span class="log-component">{{ log.component }}</span>
+            </div>
+            <div class="log-message">{{ log.message }}</div>
+            <div class="log-data" *ngIf="log.data">
+              <pre>{{ log.data | json }}</pre>
+            </div>
+          </div>
+          
+          <div class="no-logs" *ngIf="getFilteredLogs().length === 0">
+            No logs match the current filters.
+          </div>
+        </div>
+      </div>
+
+      <!-- Statistics Tab -->
+      <div class="tab-pane" *ngIf="activeTab === 'stats'">
+        <div class="stats-grid" *ngIf="stats">
+          <div class="stat-card">
+            <div class="stat-value">{{ stats.totalLogs }}</div>
+            <div class="stat-label">Total Logs</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">{{ stats.errorCount }}</div>
+            <div class="stat-label">Errors</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">{{ stats.warnCount }}</div>
+            <div class="stat-label">Warnings</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">{{ stats.infoCount }}</div>
+            <div class="stat-label">Info</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">{{ stats.debugCount }}</div>
+            <div class="stat-label">Debug</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-value">{{ stats.logCount }}</div>
+            <div class="stat-label">Logs</div>
+          </div>
+        </div>
+        
+        <div class="component-stats" *ngIf="stats">
+          <h4>Component Statistics</h4>
+          <div class="component-stat" *ngFor="let component of getAvailableComponents()">
+            <span class="component-name">{{ component }}</span>
+            <span class="component-count">{{ stats.componentStats[component] || 0 }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Performance Tab -->
+      <div class="tab-pane" *ngIf="activeTab === 'performance'">
+        <div class="performance-controls">
+          <button class="action-btn" (click)="clearPerformanceData()">🗑️ Clear</button>
+        </div>
+        
+        <div class="performance-list">
+          <div 
+            *ngFor="let measure of performanceMeasures.slice().reverse()"
+            class="performance-entry">
+            <div class="performance-name">{{ measure.name }}</div>
+            <div class="performance-duration">{{ formatDuration(measure.duration) }}</div>
+            <div class="performance-timestamp">{{ formatTimestamp(measure.timestamp) }}</div>
+          </div>
+          
+          <div class="no-data" *ngIf="performanceMeasures.length === 0">
+            No performance data available.
+          </div>
+        </div>
+      </div>
+
+      <!-- Routes Tab -->
+      <div class="tab-pane" *ngIf="activeTab === 'routes'">
+        <div class="route-list">
+          <div 
+            *ngFor="let route of routeChanges.slice().reverse()"
+            class="route-entry">
+            <div class="route-url">{{ route.url }}</div>
+            <div class="route-timestamp">{{ formatTimestamp(route.timestamp) }}</div>
+          </div>
+          
+          <div class="no-data" *ngIf="routeChanges.length === 0">
+            No route changes recorded.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toggle Button (when panel is hidden) -->
+  <button 
+    class="debug-toggle-btn" 
+    *ngIf="!isVisible"
+    (click)="togglePanel()"
+    title="Show Debug Panel">
+    🐛
+  </button>
+</div>

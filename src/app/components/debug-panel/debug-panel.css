@@ -1,0 +1,308 @@
+/* Debug Panel Styles */
+.debug-panel {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9999;
+  background: #1e1e1e;
+  color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  min-width: 300px;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow: hidden;
+  display: none;
+}
+
+.debug-panel.visible {
+  display: block;
+}
+
+.debug-panel.minimized {
+  max-height: 50px;
+}
+
+.debug-panel-header {
+  background: #333;
+  padding: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  cursor: move;
+}
+
+.debug-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.debug-icon {
+  font-size: 16px;
+}
+
+.status-indicator {
+  color: #666;
+  font-size: 12px;
+}
+
+.status-indicator.active {
+  color: #4CAF50;
+}
+
+.debug-panel-controls {
+  display: flex;
+  gap: 5px;
+}
+
+.control-btn {
+  background: #555;
+  border: none;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+.control-btn:hover {
+  background: #666;
+}
+
+.debug-panel-content {
+  padding: 10px;
+  overflow-y: auto;
+  max-height: calc(80vh - 60px);
+}
+
+.debug-control-bar {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.control-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.control-group label {
+  font-size: 11px;
+  color: #ccc;
+}
+
+.control-group input,
+.control-group select {
+  background: #333;
+  border: 1px solid #555;
+  color: #fff;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 11px;
+}
+
+.action-btn {
+  background: #4CAF50;
+  border: none;
+  color: #fff;
+  padding: 4px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 11px;
+}
+
+.action-btn:hover {
+  background: #45a049;
+}
+
+.clear-btn {
+  background: #f44336;
+}
+
+.clear-btn:hover {
+  background: #da190b;
+}
+
+.debug-tabs {
+  display: flex;
+  gap: 2px;
+  margin-bottom: 15px;
+  border-bottom: 1px solid #555;
+}
+
+.tab-btn {
+  background: #333;
+  border: none;
+  color: #ccc;
+  padding: 8px 12px;
+  cursor: pointer;
+  font-size: 11px;
+  border-radius: 4px 4px 0 0;
+}
+
+.tab-btn.active {
+  background: #555;
+  color: #fff;
+}
+
+.tab-content {
+  min-height: 200px;
+}
+
+.tab-pane {
+  display: block;
+}
+
+.log-filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 15px;
+  flex-wrap: wrap;
+}
+
+.filter-group {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.log-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.log-entry {
+  background: #2a2a2a;
+  margin: 5px 0;
+  padding: 8px;
+  border-radius: 4px;
+  border-left: 4px solid #666;
+}
+
+.log-entry.log-error {
+  border-left-color: #f44336;
+  background: #2a1a1a;
+}
+
+.log-entry.log-warn {
+  border-left-color: #ff9800;
+  background: #2a2a1a;
+}
+
+.log-entry.log-info {
+  border-left-color: #2196F3;
+  background: #1a1a2a;
+}
+
+.log-entry.log-debug {
+  border-left-color: #9C27B0;
+  background: #2a1a2a;
+}
+
+.log-header {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 5px;
+  font-size: 10px;
+  color: #999;
+}
+
+.log-message {
+  margin-bottom: 5px;
+  word-break: break-word;
+}
+
+.log-data {
+  background: #1a1a1a;
+  padding: 5px;
+  border-radius: 3px;
+  font-size: 10px;
+  overflow-x: auto;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(80px, 1fr));
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.stat-card {
+  background: #2a2a2a;
+  padding: 10px;
+  text-align: center;
+  border-radius: 4px;
+}
+
+.stat-value {
+  font-size: 18px;
+  font-weight: bold;
+  color: #4CAF50;
+}
+
+.stat-label {
+  font-size: 10px;
+  color: #ccc;
+  margin-top: 5px;
+}
+
+.component-stats h4 {
+  margin: 15px 0 10px 0;
+  color: #ccc;
+}
+
+.component-stat {
+  display: flex;
+  justify-content: space-between;
+  padding: 5px 0;
+  border-bottom: 1px solid #333;
+}
+
+.performance-list,
+.route-list {
+  max-height: 250px;
+  overflow-y: auto;
+}
+
+.performance-entry,
+.route-entry {
+  background: #2a2a2a;
+  margin: 5px 0;
+  padding: 8px;
+  border-radius: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.no-logs,
+.no-data {
+  text-align: center;
+  color: #666;
+  padding: 20px;
+  font-style: italic;
+}
+
+.debug-toggle-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 9998;
+  background: #1e1e1e;
+  border: none;
+  color: #fff;
+  padding: 10px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 16px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+}
+
+.debug-toggle-btn:hover {
+  background: #333;
+}

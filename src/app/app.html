@@ -1,0 +1,61 @@
+<!-- Employee Management Application -->
+<div class="app-container">
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <h1 class="app-title">
+        <span class="title-icon">👥</span>
+        Employee Management System
+      </h1>
+      <nav class="app-nav">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}" class="nav-link">
+          📋 Employee List
+        </a>
+        <a routerLink="/add" routerLinkActive="active" class="nav-link">
+          ➕ Add Employee
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="app-main">
+    <div class="content-wrapper">
+      <!-- Loading indicator -->
+      <div class="loading-overlay" *ngIf="isLoading">
+        <div class="loading-spinner">
+          <div class="spinner"></div>
+          <p>Loading...</p>
+    </div>
+      </div>
+
+      <!-- Error message -->
+      <div class="error-message" *ngIf ="hasError">
+        <div class="error-content">
+          <span class="error-icon">⚠️</span>
+          <h3>Error</h3>
+          <p>{{ errorMessage }}</p>
+          <button class="retry-btn" (click)="retryOperation()">🔄 Retry</button>
+      </div>
+    </div>
+
+      <!-- Router outlet for components -->
+      <router-outlet></router-outlet>
+  </div>
+</main>
+
+  <!-- Footer -->
+  <footer class="app-footer">
+    <div class="footer-content">
+      <p>&copy; 2024 Employee Management System. Built with Angular.</p>
+      <div class="footer-links">
+        <button class="debug-toggle" (click)="toggleDebugPanel()" title="Toggle Debug Panel">
+          🐛 Debug
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Debug Panel -->
+  <app-debug-panel></app-debug-panel>
+</div>

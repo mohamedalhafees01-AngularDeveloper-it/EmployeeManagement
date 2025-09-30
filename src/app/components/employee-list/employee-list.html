@@ -1,0 +1,155 @@
+<div class="employee-list-container">
+  <!-- Header Section -->
+  <div class="list-header">
+    <div class="header-content">
+      <h2 class="list-title">
+        <span class="title-icon">👥</span>
+        Employee List
+      </h2>
+      <div class="header-actions">
+        <button 
+          routerLink="/add" 
+          class="btn btn-primary add-btn">
+          <span class="btn-icon">➕</span>
+          Add Employee
+        </button>
+        <button 
+          (click)="refreshData()" 
+          class="btn btn-secondary refresh-btn"
+          [disabled]="isLoading">
+          <span class="btn-icon" *ngIf="!isLoading">🔄</span>
+          <span class="btn-icon loading" *ngIf="isLoading">⏳</span>
+          {{ isLoading ? 'Loading...' : 'Refresh' }}
+        </button>
+      </div>
+    </div>
+    
+    <!-- Statistics -->
+    <div class="list-stats" *ngIf="!isLoading && !hasError">
+      <div class="stat-item">
+        <span class="stat-label">Total Employees:</span>
+        <span class="stat-value">{{ employees.length }}</span>
+      </div>
+      <div class="stat-item" *ngIf="lastRefreshTime">
+        <span class="stat-label">Last Updated:</span>
+        <span class="stat-value">{{ lastRefreshTime | date:'short' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading State -->
+  <div class="loading-state" *ngIf="isLoading">
+    <div class="loading-content">
+      <div class="loading-spinner"></div>
+      <p>Loading employees...</p>
+    </div>
+  </div>
+
+  <!-- Error State -->
+  <div class="error-state" *ngIf="hasError">
+    <div class="error-content">
+      <span class="error-icon">⚠️</span>
+      <h3>Error Loading Employees</h3>
+      <p>{{ errorMessage }}</p>
+      <button 
+        (click)="loadEmployees()" 
+        class="btn btn-primary retry-btn">
+        <span class="btn-icon">🔄</span>
+        Try Again
+      </button>
+    </div>
+  </div>
+
+  <!-- Empty State -->
+  <div class="empty-state" *ngIf="!isLoading && !hasError && employees.length === 0">
+    <div class="empty-content">
+      <span class="empty-icon">📭</span>
+      <h3>No Employees Found</h3>
+      <p>Get started by adding your first employee.</p>
+      <button 
+        routerLink="/add" 
+        class="btn btn-primary">
+        <span class="btn-icon">➕</span>
+        Add First Employee
+      </button>
+    </div>
+  </div>
+
+  <!-- Employee Table -->
+  <div class="table-container" *ngIf="!isLoading && !hasError && employees.length > 0">
+    <div class="table-wrapper">
+      <table class="employee-table">
+        <thead>
+          <tr>
+            <th class="th-name">
+              <span class="th-icon">👤</span>
+              Name
+            </th>
+            <th class="th-department">
+              <span class="th-icon">🏢</span>
+              Department
+            </th>
+            <th class="th-email">
+              <span class="th-icon">📧</span>
+              Email
+            </th>
+            <th class="th-city">
+              <span class="th-icon">🏙️</span>
+              City
+            </th>
+            <th class="th-actions">
+              <span class="th-icon">⚙️</span>
+              Actions
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let emp of employees; trackBy: trackByEmployee" class="employee-row">
+            <td class="td-name">
+              <div class="employee-info">
+                <span class="employee-name">{{ emp.name }}</span>
+              </div>
+            </td>
+            <td class="td-department">
+              <span class="department-badge">{{ emp.department }}</span>
+            </td>
+            <td class="td-email">
+              <a href="mailto:{{ emp.email }}" class="email-link">{{ emp.email }}</a>
+            </td>
+            <td class="td-city">
+              <span class="city-text">{{ emp.city }}</span>
+            </td>
+            <td class="td-actions">
+              <div class="action-buttons">
+                <button 
+                  (click)="editEmployee(emp.id!)" 
+                  class="btn btn-edit"
+                  title="Edit Employee">
+                  <span class="btn-icon">✏️</span>
+                  Edit
+                </button>
+                <button 
+                  (click)="deleteEmployee(emp.id!)" 
+                  class="btn btn-delete"
+                  title="Delete Employee">
+                  <span class="btn-icon">🗑️</span>
+                  Delete
+                </button>
+              </div>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Debug Info (only in development) -->
+  <div class="debug-info" *ngIf="showDebugInfo">
+    <h4>Debug Information</h4>
+    <pre>Total Employees: {{ employees.length }}</pre>
+    <pre>Loading: {{ isLoading }}</pre>
+    <pre>Has Error: {{ hasError }}</pre>
+    <pre>Error Message: {{ errorMessage }}</pre>
+    <pre>Data Load Count: {{ dataLoadCount }}</pre>
+  </div>
+</div>
